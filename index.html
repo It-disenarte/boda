@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pasaporte de Boda - Jesus &amp; Steff</title>
+
+    <!-- Tipografías de corte viajero / elegante -->
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Montserrat:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Librería AOS para las animaciones -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-passport: #f5f0e6;
+            --navy: #1a2b4c;
+            --passport-gold: #c49a45;
+            --stamp-red: #d9534f;
+            --stamp-blue: #2b6cb0;
+            --stamp-green: #38a169;
+            --card-bg: #ffffff;
+            --tape-color: rgba(240, 230, 210, 0.75);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg-passport);
+            color: #2d3748;
+            font-family: 'Montserrat', sans-serif;
+            text-align: center;
+            /* Patrón de textura ligero tipo hoja de pasaporte */
+            background-image: radial-gradient(rgba(26, 43, 76, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* Marco tipo libreta de Pasaporte */
+        .passport-frame {
+            position: fixed;
+            top: 10px; bottom: 10px; left: 10px; right: 10px;
+            border: 2px dashed rgba(196, 154, 69, 0.4);
+            border-radius: 12px;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .scroll-plane {
+            position: fixed;
+            font-size: 1.8rem;
+            z-index: 120;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            filter: drop-shadow(0 3px 6px rgba(0,0,0,0.2));
+            will-change: transform, left, top;
+        }
+
+
+        .dress-code {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 380px;
+            margin: 30px auto 10px;
+        }
+        .dc-bubble {
+            position: relative;
+            background: #fff;
+            border: 2px solid var(--navy);
+            border-radius: 16px;
+            padding: 14px 18px;
+            text-align: left;
+            box-shadow: 3px 4px 0 rgba(0,0,0,0.12);
+        }
+        .dc-label {
+            display: block;
+            font-size: 0.6rem;
+            letter-spacing: 3px;
+            color: var(--gold, #c9a34a);
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+        .dc-bubble { text-align: center; }
+        .dc-bubble strong {
+            font-size: 1rem;
+            letter-spacing: 2px;
+            color: var(--navy);
+        }
+
+
+        section {
+            padding: 30px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            width: 100%;
+        }
+
+        /* HERO / PORTADA PASAPORTE */
+        .hero {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 15px;
+        }
+
+        .passport-header {
+            border: 2px solid var(--navy);
+            padding: 40px 30px;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .passport-title {
+            font-size: 0.85rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--navy);
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            color: var(--navy);
+            margin: 15px 0;
+            font-weight: 600;
+            word-wrap: break-word;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.6rem, 4vw, 2.2rem);
+            color: var(--navy);
+            margin-bottom: 25px;
+        }
+
+        /* SELLOS ESTILO MIGRACIÓN */
+        .stamp {
+            position: absolute;
+            font-family: 'Courier Prime', monospace;
+            text-transform: uppercase;
+            font-weight: bold;
+            padding: 8px 15px;
+            border-radius: 8px;
+            pointer-events: none;
+            opacity: 0.85;
+            z-index: 2;
+        }
+
+        .stamp-approved {
+            border: 3px double var(--stamp-green);
+            color: var(--stamp-green);
+            transform: rotate(-12deg);
+            top: -20px;
+            right: -10px;
+            font-size: 0.85rem;
+        }
+
+        .stamp-visa {
+            border: 2px solid var(--stamp-red);
+            color: var(--stamp-red);
+            transform: rotate(8deg);
+            bottom: -20px;
+            left: -10px;
+            font-size: 0.8rem;
+            border-radius: 15px;
+        }
+
+        .stamp-circle {
+            border: 2px solid var(--stamp-blue);
+            color: var(--stamp-blue);
+            border-radius: 50%;
+            width: 75px;
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: rotate(-5deg);
+            font-size: 0.65rem;
+            text-align: center;
+        }
+
+        /* ESTILOS DE FOTOS DISPERSAS (CINTA Y CHINCHETAS) */
+        .scattered-photo {
+            background: #ffffff;
+            padding: 10px;
+            border-radius: 3px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            position: relative;
+            max-width: 320px;
+            margin: 25px auto;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+            z-index: 10;
+        }
+
+        .scattered-photo:hover {
+            transform: scale(1.05) rotate(0deg) !important;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            z-index: 20;
+        }
+
+        .scattered-photo img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            border-radius: 2px;
+            display: block;
+        }
+
+        /* Elemento Decorativo: Cintas Adhesivas (Washi Tape) */
+        .tape-top-left::before {
+            content: "";
+            position: absolute;
+            top: -12px;
+            left: -15px;
+            width: 80px;
+            height: 25px;
+            background: var(--tape-color);
+            transform: rotate(-25deg);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            backdrop-filter: blur(1px);
+            border-left: 2px dashed rgba(0,0,0,0.1);
+            border-right: 2px dashed rgba(0,0,0,0.1);
+        }
+
+        .tape-top-right::after {
+            content: "";
+            position: absolute;
+            top: -12px;
+            right: -15px;
+            width: 80px;
+            height: 25px;
+            background: var(--tape-color);
+            transform: rotate(20deg);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            backdrop-filter: blur(1px);
+            border-left: 2px dashed rgba(0,0,0,0.1);
+            border-right: 2px dashed rgba(0,0,0,0.1);
+        }
+
+        /* Elemento Decorativo: Chinchetas / Push Pins */
+        .pushpin::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 16px;
+            background: radial-gradient(circle at 30% 30%, #ff5252, #b30000);
+            border-radius: 50%;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.4), inset 0 -2px 4px rgba(0,0,0,0.4);
+            z-index: 15;
+        }
+
+        .pushpin-gold::before {
+            background: radial-gradient(circle at 30% 30%, #ffe066, #c49a45);
+        }
+
+        /* DISEÑO TARJETA PASE DE ABORDAR (BOARDING PASS) */
+        .boarding-pass {
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            margin: 30px 0;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid #e2e8f0;
+            text-align: left;
+            width: 100%;
+        }
+
+        .bp-header {
+            background: var(--navy);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .bp-header span {
+            font-size: clamp(0.65rem, 2vw, 0.8rem);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .bp-body {
+            padding: 25px 20px;
+            position: relative;
+        }
+
+        .boarding-pass::before, .boarding-pass::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: var(--bg-passport);
+            border-radius: 50%;
+            top: 50%;
+            z-index: 5;
+        }
+        .boarding-pass::before { left: -10px; }
+        .boarding-pass::after { right: -10px; }
+
+        .route {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px dashed #cbd5e0;
+            padding-bottom: 15px;
+            gap: 10px;
+        }
+
+        .route-code {
+            font-size: clamp(1.2rem, 4vw, 2rem);
+            font-weight: 700;
+            color: var(--navy);
+            font-family: 'Courier Prime', monospace;
+            word-break: break-word;
+        }
+
+        .plane-icon {
+            font-size: 1.5rem;
+            color: var(--passport-gold);
+            flex-shrink: 0;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 15px;
+        }
+
+        .detail-item label {
+            display: block;
+            font-size: 0.65rem;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .detail-item span {
+            font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+            font-weight: 700;
+            color: #2d3748;
+            font-family: 'Courier Prime', monospace;
+            word-break: break-word;
+        }
+
+        .barcode {
+            height: 40px;
+            background: repeating-linear-gradient(
+                90deg,
+                #2d3748,
+                #2d3748 2px,
+                transparent 2px,
+                transparent 4px,
+                #2d3748 4px,
+                #2d3748 7px
+            );
+            margin-top: 20px;
+            border-radius: 2px;
+            width: 100%;
+        }
+
+        /* CONTADOR REGRESIVO */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 30px auto 10px;
+            flex-wrap: wrap;
+        }
+
+        .time-block {
+            background: var(--navy);
+            color: white;
+            padding: 12px 10px;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 70px;
+            max-width: 90px;
+            box-shadow: 0 4px 10px rgba(26,43,76,0.2);
+        }
+
+        .time-block span {
+            display: block;
+            font-size: clamp(1.4rem, 4vw, 2rem);
+            font-family: 'Courier Prime', monospace;
+            font-weight: bold;
+            color: var(--passport-gold);
+        }
+
+        .time-block label {
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* BOTONES */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border: 2px solid var(--navy);
+            color: var(--navy);
+            text-decoration: none;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            background: transparent;
+            cursor: pointer;
+            border-radius: 30px;
+            text-transform: uppercase;
+            text-align: center;
+            max-width: 100%;
+        }
+
+        .btn:hover {
+            background: var(--navy);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-gold {
+            background: var(--passport-gold);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 15px rgba(196, 154, 69, 0.4);
+        }
+
+        .btn-gold:hover {
+            background: #b08738;
+            color: white;
+        }
+
+        .bp-action {
+            text-align: right;
+            margin-top: 15px;
+        }
+
+        /* MEDIA QUERIES PARA MÓVILES */
+        @media (max-width: 600px) {
+            section {
+                padding: 24px 15px;
+            }
+
+            .passport-header {
+                padding: 30px 15px;
+            }
+
+            .scattered-photo {
+                max-width: 280px;
+            }
+
+            .details-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .bp-action {
+                text-align: center;
+            }
+
+            .bp-action .btn {
+                width: 100%;
+            }
+
+            .bp-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="passport-frame"></div>
+    <div class="scroll-plane" id="scroll-plane" aria-hidden="true">✈️</div>
+
+    <!-- 1. HERO / PORTADA -->
+    <section class="hero">
+        <div class="passport-header" data-aos="zoom-in" data-aos-duration="1200">
+            <div class="stamp stamp-approved">PASSPORT APPROVED</div>
+            <div class="stamp stamp-visa">VISA N° 2026-LOVE</div>
+
+            <p class="passport-title">Pasaporte de Boda</p>
+            <p style="font-size: 0.75rem; color: var(--passport-gold); letter-spacing: 3px; font-weight: 600; margin: 5px 0 10px;">REPÚBLICA DEL AMOR</p>
+
+            <h1>Jesus &amp; Estefania</h1>
+
+            <p style="font-family: 'Courier Prime', monospace; font-size: 0.85rem; margin-top: 15px; color: #4a5568;">
+                DESTINO: EL RESTO DE NUESTRAS VIDAS
+            </p>
+            <p style="font-style: italic; font-size: 0.9rem; color: var(--navy); margin-bottom: 0;">¡Nos casamos!</p>
+        </div>
+
+        <!-- FOTO 1: PEGAR CON CINTA ARRIBA (PORTADA) -->
+        <div class="scattered-photo tape-top-left" style="transform: rotate(-3deg);" data-aos="fade-up" data-aos-delay="300">
+            <img src="imagenes/foto-1-portada.png" alt="Foto Portada">
+        </div>
+    </section>
+
+    <!-- 2. MENSAJE PARA INVITADOS -->
+    <section>
+        <div style="position: relative; display: inline-block; max-width: 100%;">
+            <h2 data-aos="fade-up">A nuestros invitados</h2>
+            <div class="stamp stamp-circle" style="top: -15px; right: -20px;" data-aos="zoom-in" data-aos-delay="400">
+                ENTRY<br>PERMIT
+            </div>
+        </div>
+        <p data-aos="fade-up" data-aos-delay="200" style="max-width: 550px; margin: 0 auto; line-height: 1.8; font-size: 0.95rem;">
+            ¿Y si, sí.... ?<br><br>
+            No se trata de sumar invitados?<br><br>
+            ...Se trata de elegir quienes van a ser testigos y parte del recuerdo...
+        </p>
+
+        <!-- FOTO 2: CON CHINCHETA ROJA -->
+        <div class="scattered-photo pushpin" style="transform: rotate(4deg);" data-aos="fade-up">
+            <img src="imagenes/foto-2-historia.jpg" alt="Foto Historia">
+        </div>
+    </section>
+
+    <!-- 3. FECHA Y CONTADOR -->
+    <section>
+        <div style="background: rgba(255,255,255,0.7); border-radius: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.03); padding: 30px 15px;">
+            <p style="letter-spacing: 3px; font-size: 0.8rem; font-weight: 700; color: var(--passport-gold); margin-top: 0;" data-aos="fade-up">FECHA DE DESPEGUE</p>
+            <h1 style="font-size: clamp(1.8rem, 5vw, 3rem); margin: 0; font-family: 'Courier Prime', monospace;" data-aos="fade-up">26 . SEP . 2026</h1>
+            <p style="letter-spacing: 2px; font-size: 0.85rem; font-weight: 600; color: var(--navy);" data-aos="fade-up">RECEPCIÓN: 15:00 HRS</p>
+
+            <p style="margin-top: 25px; font-size: 0.85rem; color: #718096;" data-aos="fade-up">TIEMPO RESTANTE PARA EL DESPEGUE:</p>
+
+            <div class="countdown" data-aos="zoom-in">
+                <div class="time-block"><span id="c1-days">00</span><label>Días</label></div>
+                <div class="time-block"><span id="c1-hours">00</span><label>Horas</label></div>
+                <div class="time-block"><span id="c1-mins">00</span><label>Min</label></div>
+            </div>
+        </div>
+
+        <!-- FOTO 3: CON CINTA A LA DERECHA -->
+        <div class="scattered-photo tape-top-right" style="transform: rotate(-4deg);" data-aos="fade-up">
+            <img src="imagenes/foto-3-muelle.png" alt="Foto Tiempo" style="height: 300px; object-position: center 30%;">
+        </div>
+    </section>
+
+    <!-- 4. PASES DE ABORDAR (UBICACIONES) -->
+    <section>
+        <h2 data-aos="fade-up">Pases de Abordar</h2>
+
+        <!-- BOLETO 1: CEREMONIA -->
+        <div class="boarding-pass" data-aos="fade-right">
+            <div class="bp-header">
+                <span>BOARDING PASS — CEREMONIA</span>
+                <span>FLIGHT #JS2026</span>
+            </div>
+            <div class="bp-body">
+                <div class="route">
+                    <div class="route-code">SOLTERÍA</div>
+                    <div class="plane-icon">✈</div>
+                    <div class="route-code">CEREMONIA</div>
+                </div>
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <label>PASAJERO</label>
+                        <span>JESUS &amp; ESTEFANIA</span>
+                    </div>
+                    <div class="detail-item">
+                        <label>LUGAR</label>
+                        <span>SANTA CRUZ TERRAZA</span>
+                    </div>
+                    <div class="detail-item">
+                        <label>DIRECCIÓN</label>
+                        <span>PRIV. EMILIANO ZAPATA SUR, SANTA CRUZ NIETO, 76804 SAN JUAN DEL RÍO, QRO.</span>
+                    </div>
+                    <div class="detail-item">
+                        <label>PUERTA / HORA</label>
+                        <span>15:00 HRS</span>
+                    </div>
+                </div>
+                <div class="barcode"></div>
+                <div class="bp-action">
+                    <a href="https://maps.app.goo.gl/rYP9L1qa142ZJZ7s7?g_st=aw" target="_blank" rel="noopener noreferrer" class="btn">VER EN MAPS</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOTO 4: CON CHINCHETA DORADA ENTRETANTO -->
+        <div class="scattered-photo pushpin pushpin-gold" style="transform: rotate(3deg);" data-aos="fade-up">
+            <img src="imagenes/foto-4-pases.jpg" alt="Foto Pase de Abordar">
+        </div>
+
+        <!-- BOLETO 2: RECEPCIÓN -->
+        <div class="boarding-pass" data-aos="fade-left">
+            <div class="bp-header" style="background: var(--passport-gold);">
+                <span>BOARDING PASS — RECEPCIÓN &amp; FIESTA</span>
+                <span>VIP PASS</span>
+            </div>
+            <div class="bp-body">
+                <div class="route">
+                    <div class="route-code">CEREMONIA</div>
+                    <div class="plane-icon">✈</div>
+                    <div class="route-code">FIESTA</div>
+                </div>
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <label>PASAJERO</label>
+                        <span>JESUS &amp; ESTEFANIA</span>
+                    </div>
+                    <div class="detail-item">
+                        <label>LUGAR</label>
+                        <span>SANTA CRUZ TERRAZA</span>
+                    </div>
+                    <div class="detail-item">
+                        <label>UBICACIÓN</label>
+                        <span>PRIV. EMILIANO ZAPATA SUR, SANTA CRUZ NIETO, 76804 SAN JUAN DEL RÍO, QRO.</span>
+                    </div>
+                    <div class="detail-item">
+                        <label>HORA</label>
+                        <span>15:00 HRS</span>
+                    </div>
+                </div>
+                <div class="barcode"></div>
+                <div class="bp-action">
+                    <a href="https://maps.app.goo.gl/rYP9L1qa142ZJZ7s7?g_st=aw" target="_blank" rel="noopener noreferrer" class="btn">VER EN MAPS</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. CIERRE Y CONFIRMACIÓN RSVP -->
+    <section>
+        <div class="stamp stamp-visa" style="position: relative; display: inline-block; top: 0; left: 0; margin-bottom: 20px;" data-aos="zoom-in">
+            CONFIRMATION REQUIRED
+        </div>
+        <h2 data-aos="fade-up">¿Nos acompañas en este viaje?</h2>
+        <p data-aos="fade-up" style="max-width: 500px; margin: 0 auto 30px; line-height: 1.7; font-size: 0.95rem;">
+            Tu presencia es nuestro mejor regalo. Por favor, confirma tu boleto de asistencia lo antes posible.
+        </p>
+
+        <!-- FOTO 5: CON CINTA IZQUIERDA -->
+        <div class="scattered-photo tape-top-left" style="transform: rotate(-2deg);" data-aos="fade-up">
+            <img src="imagenes/foto-5-final.png" alt="Foto Final">
+        </div>
+
+
+        <!-- DRESS CODE -->
+        <div class="dress-code" data-aos="fade-right">
+            <div class="dc-bubble">
+                <span class="dc-label">DRESS CODE</span>
+                <strong>TODO DE NEGRO</strong>
+            </div>
+        </div>
+
+        <a href="https://wa.me/524272048051?text=Hola!+Confirmo+mi+asistencia+a+la+boda+de+Jesus+y+Steff." target="_blank" rel="noopener noreferrer" class="btn btn-gold" data-aos="zoom-in" style="margin-top: 15px;">CONFIRMAR MI BOLETO</a>
+
+        <p style="margin-top: 50px; font-size: 0.75rem; letter-spacing: 2px; color: var(--navy); font-weight: bold; padding: 0 10px;">
+            ¡GRACIAS POR ACOMPAÑARNOS EN NUESTRA MEJOR AVENTURA!
+        </p>
+    </section>
+
+    <audio id="bgMusic" src="audio/cancion.mp3" preload="auto"></audio>
+
+    <!-- Script AOS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        (function () {
+            const audio = document.getElementById('bgMusic');
+            const MAX = 0.85, FADE = 6;
+            audio.loop = false;
+            audio.muted = true;
+            audio.volume = MAX;
+
+            function start() {
+                const p = audio.play();
+                if (p && p.catch) p.catch(() => {});
+            }
+
+            function unmute() {
+                audio.muted = false;
+                if (audio.paused) start();
+            }
+
+            audio.addEventListener('timeupdate', () => {
+                const left = audio.duration - audio.currentTime;
+                if (!isFinite(left)) return;
+                audio.volume = left <= FADE ? Math.max(0, MAX * (left / FADE)) : MAX;
+            });
+
+            audio.addEventListener('ended', () => {
+                audio.currentTime = 0;
+                audio.volume = 0;
+                start();
+                const step = setInterval(() => {
+                    audio.volume = Math.min(MAX, audio.volume + MAX / 25);
+                    if (audio.volume >= MAX) clearInterval(step);
+                }, 80);
+            });
+
+            start();
+            document.addEventListener('visibilitychange', () => { if (!document.hidden) start(); });
+            ['pointerdown', 'touchstart', 'click', 'keydown', 'scroll', 'mousemove'].forEach(ev =>
+                document.addEventListener(ev, unmute, { once: true, passive: true })
+            );
+        })();
+
+        // Contador regresivo en tiempo real
+        const targetDate = new Date("September 26, 2026 15:00:00").getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+            if (diff > 0) {
+                document.getElementById('c1-days').innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+                document.getElementById('c1-hours').innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById('c1-mins').innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            }
+        }, 1000);
+
+        // Avión siguiendo la línea punteada del marco al scroll
+        const scrollPlane = document.getElementById('scroll-plane');
+        const frame = document.querySelector('.passport-frame');
+
+        function updateScrollPlane() {
+            if (!scrollPlane || !frame) return;
+
+            const rect = frame.getBoundingClientRect();
+            const width = Math.max(0, rect.width);
+            const height = Math.max(0, rect.height);
+            const totalLength = 2 * (width + height);
+            const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+            const traveled = progress * totalLength;
+
+            let x = rect.left;
+            let y = rect.top;
+            let angle = -45;
+
+            if (traveled <= width) {
+                x = rect.left + traveled;
+                y = rect.top;
+                angle = 0;
+            } else if (traveled <= width + height) {
+                x = rect.right;
+                y = rect.top + (traveled - width);
+                angle = 90;
+            } else if (traveled <= 2 * width + height) {
+                x = rect.right - (traveled - (width + height));
+                y = rect.bottom;
+                angle = 180;
+            } else {
+                x = rect.left;
+                y = rect.bottom - (traveled - (2 * width + height));
+                angle = 270;
+            }
+
+            scrollPlane.style.left = `${x}px`;
+            scrollPlane.style.top = `${y}px`;
+            scrollPlane.style.transform = `translate(-50%, -50%) rotate(${angle}deg)`;
+        }
+
+        window.addEventListener('scroll', updateScrollPlane, { passive: true });
+        window.addEventListener('resize', updateScrollPlane);
+        updateScrollPlane();
+    </script>
+</body>
+</html>
